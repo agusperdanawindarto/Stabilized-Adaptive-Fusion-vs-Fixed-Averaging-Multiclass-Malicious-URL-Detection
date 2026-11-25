@@ -1,90 +1,113 @@
-# URLFusionNet: Stabilized Adaptive Multi-Scale Character–Token Fusion
+# Gate Stabilization versus Fixed Averaging in Multiclass Malicious URL Detection: A Multi-Seed Study
 
-Research code and archived evaluation evidence for:
+Research code and archived experimental evidence accompanying the IEEE Access manuscript under preparation. **URLFusionNet** is the implementation identifier retained in the archived notebooks and results. The study is a retrospective, controlled comparison of fusion mechanisms, rather than a claim of a newly invented dual-view encoder or universal superiority.
 
-**URLFusionNet: Adaptive Multi-Scale Character–Token Fusion for Multiclass
-Malicious URL Detection** (IEEE Access manuscript under preparation).
+## Research objective and contributions
 
-URLFusionNet combines multi-scale character CNNs with contextual URL token
-representations and an input-dependent two-weight fusion gate. The evaluated
-stabilization uses balanced gate initialization and a lightweight KL penalty.
+- **RQ1 — Gate stability:** characterize the seed-dependent failure of the original adaptive gate and the observed mitigation with balanced initialization and KL regularization.
+- **RQ2 — Incremental predictive utility:** compare stabilized adaptive weighting with a fixed-average control using paired seed-level Macro-F1 and class-specific metrics.
+- **RQ3 — Evaluation limitations:** characterize residual classification errors and shared-domain exposure in the archived partition.
 
-## Key evaluation results
+These questions organize existing experimental evidence retrospectively; they are not preregistered hypotheses. No new model fitting or inference was performed for the manuscript revision.
 
-| Model | Test Macro-F1 (mean ± SD, 3 seeds) |
-|---|---:|
-| Original adaptive (CUDA rerun) | 0.961430 ± 0.024708 |
-| Fixed-average fusion | 0.975420 ± 0.000698 |
-| **Stabilized adaptive (KL=0.005)** | **0.977070 ± 0.001405** |
+## Implemented method
 
-The gain over fixed averaging is **0.001650 absolute Macro-F1 (0.165 percentage point)**,
-based on three seeds. It is not established as statistically significant.
-Fixed-average fusion had a smaller seed-to-seed standard deviation.
-The selected gate did not collapse on the three evaluated seeds.
+All three variants share the character/token encoder design, aligned feature dimension of 96, and residual four-class classifier. The character branch uses multi-scale Conv1D kernels (3, 5, 7); the token branch uses lightweight masked self-attention and masked mean pooling.
 
-**Important scientific scope:** prior development had already consulted this test
-partition; independent out-of-source and temporal validation has not been done.
-Robustness and efficiency results stored in `results/historical_baseline` belong
-to an earlier model, **not** the KL-stabilized selected checkpoint.
+| Variant | Fusion mechanism |
+|---|---|
+| B1 — Fixed-average fusion | Constant equal coefficients (0.5, 0.5). |
+| B2 — Original adaptive fusion | Concatenated features, GELU MLP and two-weight softmax gate with default output initialization. |
+| P — Stabilized adaptive fusion | Same adaptive gate and weighted sum; zero-initialized output kernel and bias give equal initial coefficients, with a training-only KL penalty toward uniform weights (lambda = 0.005). |
 
-## Reproducible evidence
+The regularization term is KL(alpha || [0.5, 0.5]); it discourages concentrated allocations but does not impose hard lower bounds. Candidate selection was based on mean validation Macro-F1 across three seeds. Balanced initialization alone also avoided the recorded collapse criterion in the validation comparison, so these results do not isolate a causal effect of KL.
+
+See the [experimental protocol](docs/experimental_protocol.md) and [stabilization notebook](notebooks/01_train_stabilization.ipynb) for implementation and training settings.
+
+## Dataset and experimental design
 
 - Dataset: [Malicious URLs Dataset](https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset).
-- Raw URL rows: 651,191; deduplicated and label-audited rows: 641,113.
-- Train/validation/test: 512,890 / 64,111 / 64,112 (stratified).
-- Labels: benign, defacement, phishing, malware.
-- Seeds: 42, 123, 2025.
-- Selection criterion: mean validation Macro-F1 across seeds.
-- Original experiment: Python 3.11.18, TensorFlow 2.20.0, NVIDIA RTX 3070 Ti Laptop GPU (WSL2).
+- Raw records: 651,191; after duplicate and conflicting-label screening: 641,113 (10,078 removed).
+- Stratified URL-level train/validation/test split: 512,890 / 64,111 / 64,112 (split seed 42).
+- Classes: benign, defacement, phishing, malware. Vocabulary fitting and inverse-frequency class weights use training data only.
+- Training seeds: 42, 123, 2025; all comparisons use the common archived test partition.
+- Original CUDA environment: Python 3.11.18, TensorFlow 2.20.0, NVIDIA RTX 3070 Ti Laptop GPU (WSL2).
 
-## Repository layout
+## Main results
 
-    notebooks/
-      01_train_stabilization.ipynb
-      02_fixed_average_comparison.ipynb
-      03_results_and_figures_NO_TRAINING.ipynb
-      historical/
-    results/
-      stabilized/
-      fixedavg_and_original/
-      historical_baseline/
-      IEEE_models_mean_sd.csv
-      IEEE_models_by_seed.csv
-      IEEE_class_metrics.csv
-    figures/
-      Fig_01_... through Fig_11_...
-      architecture/
-    scripts/
-      verify_results.py
-      regenerate_figures.py
-    docs/
-    data/README.md
-    provenance/
-    references/
-    checkpoints/README.md
+Test Macro-F1 (fraction, not percent); means and sample standard deviations across three archived runs.
 
-## Quick start — results, no GPU required
+| Fusion variant | Seed 42 | Seed 123 | Seed 2025 | Mean +/- SD |
+|---|---:|---:|---:|---:|
+| Original adaptive (B2) | 0.976385 | 0.932911 | 0.974994 | 0.961430 +/- 0.024708 |
+| Fixed-average (B1) | 0.974763 | 0.975342 | 0.976153 | 0.975420 +/- 0.000698 |
+| Stabilized adaptive (P) | 0.978050 | 0.977699 | 0.975460 | 0.977070 +/- 0.001405 |
 
-    python -m pip install -r requirements.txt
-    python scripts/verify_manifest.py
-    python scripts/verify_results.py
-    python scripts/regenerate_figures.py
+![Three-seed fusion comparison from the archived results](figures/Fig_01_Three_Model_Seed_Comparison.png)
 
-Open `notebooks/03_results_and_figures_NO_TRAINING.ipynb` in VS Code/Jupyter for
-the full results walkthrough. It does not fit new models.
+Source: [per-seed metrics](results/IEEE_models_by_seed.csv), [aggregate metrics](results/IEEE_models_mean_sd.csv), and [paired differences](results/IEEE_paired_deltas.csv).
 
-To rerun training, see [Reproduction instructions](docs/reproduction.md).
-For the research setup and limitations, see [Experiment protocol](docs/experimental_protocol.md).
+- Stabilized versus original adaptive: +1.564 percentage points mean Macro-F1. Seed 123 accounts for 95.46% of the summed improvement across the three seeds.
+- Stabilized versus fixed averaging: +0.165 percentage point mean paired Macro-F1 (absolute difference 0.001650); paired differences are +0.329, +0.236, and -0.069 percentage points. Fixed averaging has the smaller seed-to-seed SD.
+- The manuscript reports an illustrative 95% across-seed t interval of -0.352 to +0.682 percentage point (n = 3, conditional on unestablished assumptions). Superiority and equivalence are not established.
+- Stabilized accuracy: 0.984865 +/- 0.001180; MCC: 0.970356 +/- 0.002213.
+- None of the three selected stabilized checkpoints met the recorded collapse rule (character-weight SD below 0.01 or more than 95% of token weights above 0.9). Nonconstant, near-balanced coefficients do not establish the predictive value of input-dependent weighting.
 
-## Attribution, reuse, and data policy
+### Phishing and residual errors
 
-Raw Kaggle data are **not** committed; retrieve them from the source and respect
-its terms. Pretrained weights are omitted from Git history; see
-[checkpoint notes](checkpoints/README.md).
+Unweighted means across the three archived runs, in percent, as reported in the manuscript:
 
-This repository does not include an automatically selected software license.
-The authors should choose a license and verify contributor consent before
-publishing source code for reuse.
+| Metric | Original adaptive | Fixed-average | Stabilized adaptive |
+|---|---:|---:|---:|
+| Phishing precision | 85.82 | 93.55 | 94.13 |
+| Phishing recall | 95.99 | 95.83 | 95.90 |
+| Phishing F1 | 90.26 | 94.67 | 95.00 |
 
-Citation metadata: [CITATION.cff](CITATION.cff). The manuscript is a
-work in preparation; no publication DOI is asserted.
+Phishing remains the weakest class by F1 in each stabilized run. Benign-phishing exchanges account for 80.8% to 83.6% of stabilized-run errors. The mean benign-to-any-nonbenign error rate is 3.70%, 1.24%, and 1.09%, respectively; this is not specifically the benign-to-phishing false-positive rate.
+
+See [stabilized class metrics](results/IEEE_class_metrics.csv) and [seed-42 confusion matrix](figures/Fig_04_Confusion_Seed42.png).
+
+## Scientific scope and limitations
+
+The test partition had been consulted during earlier model development and does not represent independently blind testing. An offline audit reported in the manuscript found zero exact URL intersections, but 47,613 of 64,112 test URLs (74.27%) shared a host with training and 50,698 (79.08%) shared a registrable-domain/IP group. The latter audit used a later Public Suffix List snapshot; 420 unresolved test rows remain in the denominator. Shared groups indicate potential dependence, not demonstrated leakage or score inflation. The aggregate audit and its parsing script are retained with the research project; they are not part of the archived repository snapshot.
+
+No independent cross-source, temporal, or domain-disjoint validation is reported. Historical baseline, ablation, perturbation and efficiency records describe earlier variants, not measurements of the selected stabilized checkpoint. Journal architectures discussed in the paper are conceptual comparators, not newly reproduced baselines. Fixed-weight inference and shuffled-weight counterfactuals are not completed experiments.
+
+The supported contribution is a corpus-specific empirical characterization of gate stability, limited incremental utility over equal weighting, and evaluation constraints.
+
+## Reproduce the archived analyses (CPU; no training)
+
+Clone the repository and run these commands from its root:
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/verify_manifest.py
+python scripts/verify_results.py
+python scripts/regenerate_figures.py
+```
+
+Open [03_results_and_figures_NO_TRAINING.ipynb](notebooks/03_results_and_figures_NO_TRAINING.ipynb) in Jupyter or VS Code for the archived results walkthrough. The scripts reproduce selected archived analyses; they do not independently validate the trained classifier or reproduce the separate manuscript domain audit.
+
+For optional GPU retraining, follow the [reproduction instructions](docs/reproduction.md). No retraining is needed to inspect the reported evidence. Numerical reproducibility can vary with the platform and GPU kernels.
+
+## Repository map
+
+| Location | Purpose |
+|---|---|
+| [notebooks/](notebooks/) | Stabilization, fixed-average comparison, no-training results walkthrough and historical notebooks. |
+| [results/](results/) | Archived per-seed, aggregate, class-level, gate and historical evidence. |
+| [figures/](figures/) | Archived charts and earlier framework illustrations; filenames do not necessarily match manuscript figure numbers. |
+| [scripts/](scripts/) | Integrity checks and chart regeneration. |
+| [docs/](docs/) | Protocol, reproduction and [figure-to-evidence map](docs/figure_evidence_map.md). |
+| [provenance/](provenance/) | Archive configuration, run and SHA-256 manifests. |
+| [data/README.md](data/README.md) | Dataset acquisition and use notes. |
+| [checkpoints/README.md](checkpoints/README.md) | Checkpoint provenance and availability. |
+
+The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003b776d4569f3](https://github.com/agusperdanawindarto/URLFusionNet-Malicious-URL-Detection/tree/0c3999b2f81be0b9ea7c4a2727003b776d4569f3). The documentation alignment does not modify model code, notebooks, experimental outputs or checkpoints.
+
+## Citation, availability and reuse
+
+See [CITATION.cff](CITATION.cff) for research software citation metadata. The associated manuscript has the title shown above and remains under preparation; no publication DOI, journal acceptance or publication status is asserted.
+
+The repository does not redistribute raw URLs or trained weights. Obtain the dataset from its source and respect its applicable terms. Although the aggregate Kaggle metadata identifies CC0, the terms of all upstream collections have not been fully independently established. See [LICENSE_NOTICE.md](LICENSE_NOTICE.md); no software reuse license has been automatically selected.
+

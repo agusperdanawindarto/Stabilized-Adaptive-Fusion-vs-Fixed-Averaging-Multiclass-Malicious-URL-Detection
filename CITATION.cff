@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use URLFusionNet experimental code or results, please cite this research software and the associated paper when available."
-title: "URLFusionNet: Adaptive Multi-Scale Character-Token Fusion for Multiclass Malicious URL Detection — Experimental Code and Results"
+message: "If you use this research software or archived results, please cite the software and the associated manuscript when available. No publication DOI is asserted."
+title: "Gate Stabilization versus Fixed Averaging in Multiclass Malicious URL Detection: A Multi-Seed Study - Experimental Code and Results"
 type: software
 authors:
   - name: Yuhefizar
