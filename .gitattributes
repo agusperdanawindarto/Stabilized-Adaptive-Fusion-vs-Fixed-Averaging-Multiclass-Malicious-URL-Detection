@@ -5,3 +5,4 @@
 *.json text eol=lf
 *.png binary
 *.pdf binary
+*.cff text eol=lf
