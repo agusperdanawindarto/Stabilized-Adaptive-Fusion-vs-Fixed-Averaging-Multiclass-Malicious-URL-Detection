@@ -2,7 +2,7 @@
 
 **Manuscript:** Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study
 
-**Target journal:** Journal of Computer Virology and Hacking Techniques (Springer Nature). Manuscript under preparation; no publication or acceptance is asserted.
+**Target journal:** SN Computer Science (Springer Nature). Manuscript under preparation; no publication or acceptance is asserted.
 
 The archived implementation identifier is URLFusionNet. The study is retrospective and empirical. No new training, inference, ablation, benchmark or checkpoint is introduced by this documentation revision.
 
@@ -51,4 +51,4 @@ Mean paired difference versus fixed averaging is 0.001650 (0.165 percentage poin
 
 ## Provenance
 
-Historical filenames and experimental data remain immutable. The prior source snapshot is commit 0c3999b2f81be0b9ea7c4a2727003b776d4569f3. The public repository is author-identifying and is not itself a double-anonymous review package. The revised manuscript and author declarations are not published here.
+Historical filenames and experimental data remain immutable. The prior source snapshot is commit 0c3999b2f81be0b9ea7c4a2727003b776d4569f3. The public repository is author-identifying, consistent with the current SN Computer Science manuscript format. The revised manuscript and author declarations are not published here.

@@ -1,8 +1,8 @@
 # Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study
 
-Research code and archived experimental evidence accompanying the revised manuscript prepared for the Journal of Computer Virology and Hacking Techniques (Springer Nature). **URLFusionNet** is the implementation identifier retained in the archived notebooks and results. The study is a retrospective, controlled comparison of fusion mechanisms, rather than a claim of a newly invented dual-view encoder or universal superiority.
+Research code and archived experimental evidence accompanying the revised manuscript prepared for the SN Computer Science (Springer Nature). **URLFusionNet** is the implementation identifier retained in the archived notebooks and results. The study is a retrospective, controlled comparison of fusion mechanisms, rather than a claim of a newly invented dual-view encoder or universal superiority.
 
-## Manuscript alignment (Springer V2.0)
+## Manuscript alignment (SN Computer Science)
 
 This repository accompanies the revised, unpublished manuscript. It preserves the original archived experiments (Option 2: no new fitting or inference). The scientific focus is the distinction between mitigating an observed adaptive-gate failure and demonstrating incremental predictive utility over equal weighting. The paper's main analysis comprises nine tables and six figures; four historical tables are separately contextualized in the supplementary information. See the [manuscript-to-evidence alignment](docs/springer_v2_alignment.md).
 
@@ -111,7 +111,7 @@ The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003
 
 ## Citation, availability and reuse
 
-See [CITATION.cff](CITATION.cff) for research software citation metadata. The associated manuscript has the title shown above and remains under preparation for the target journal; no publication DOI, submission, acceptance or publication status is asserted. The public repository identifies the authors; for double-anonymous review, provide an anonymized evidence package through the journal's permitted process.
+See [CITATION.cff](CITATION.cff) for research software citation metadata. The associated manuscript has the title shown above and remains under preparation for the target journal; no publication DOI, submission, acceptance or publication status is asserted. The public repository identifies the authors. The current SN Computer Science submission package uses the author-identifying format and structured abstract required by the journal.
 
 The repository does not redistribute raw URLs or trained weights. Obtain the dataset from its source and respect its applicable terms. Although the aggregate Kaggle metadata identifies CC0, the terms of all upstream collections have not been fully independently established. See [LICENSE_NOTICE.md](LICENSE_NOTICE.md); no software reuse license has been automatically selected.
 
