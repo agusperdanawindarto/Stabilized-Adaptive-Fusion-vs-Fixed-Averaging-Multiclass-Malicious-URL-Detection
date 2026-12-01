@@ -6,3 +6,4 @@
 *.png binary
 *.pdf binary
 *.cff text eol=lf
+/.gitattributes text eol=lf
