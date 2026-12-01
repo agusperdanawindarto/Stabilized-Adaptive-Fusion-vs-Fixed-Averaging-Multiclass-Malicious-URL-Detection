@@ -17,3 +17,7 @@
 
 The exact supporting CSV filenames are under results/stabilized,
 results/fixedavg_and_original, and results/historical_baseline.
+
+## Springer V2.0 figure numbering
+
+The revised manuscript uses newly prepared diagrams and redrawn plots from the same archived evidence. The files in this repository remain the historical chart assets, not byte-identical copies of the Springer figures. See [the manuscript alignment](springer_v2_alignment.md) for the six-figure map.

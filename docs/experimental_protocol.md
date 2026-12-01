@@ -1,5 +1,7 @@
 # Experimental protocol
 
+Aligned with the Springer V2.0 manuscript: *Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study*. This document describes archived experiments, not new runs.
+
 ## Dataset and split
 
 - Dataset: sid321axn/malicious-urls-dataset.
@@ -38,6 +40,6 @@ be claimed as measurements of the final stabilized checkpoint.
 
 The test partition had also been inspected during earlier architecture work.
 Therefore, this dataset's test results are not independently blind validation.
-There was no external cross-dataset or temporal test for the selected model.
+There was no external cross-dataset, temporal or domain-disjoint test for the selected model. The separate offline audit reported in the manuscript found 50,698/64,112 test URLs (79.08%) sharing a registrable-domain/IP group with training; this is potential dependence, not proof of label leakage or inflated scores.
 
-A three-seed difference is descriptive; this package makes no significance claim.
+A three-seed difference is descriptive; this package makes no significance claim. Fixed averaging has the smaller sample SD; the stabilized model has a small positive mean difference with one negative paired difference. Balanced initialization alone also avoided the recorded validation collapse criterion; the causal effect of KL alone is not established.

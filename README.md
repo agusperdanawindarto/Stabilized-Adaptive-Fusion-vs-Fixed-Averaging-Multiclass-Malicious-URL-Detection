@@ -1,12 +1,16 @@
-# Gate Stabilization versus Fixed Averaging in Multiclass Malicious URL Detection: A Multi-Seed Study
+# Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study
 
-Research code and archived experimental evidence accompanying the IEEE Access manuscript under preparation. **URLFusionNet** is the implementation identifier retained in the archived notebooks and results. The study is a retrospective, controlled comparison of fusion mechanisms, rather than a claim of a newly invented dual-view encoder or universal superiority.
+Research code and archived experimental evidence accompanying the revised manuscript prepared for the Journal of Computer Virology and Hacking Techniques (Springer Nature). **URLFusionNet** is the implementation identifier retained in the archived notebooks and results. The study is a retrospective, controlled comparison of fusion mechanisms, rather than a claim of a newly invented dual-view encoder or universal superiority.
+
+## Manuscript alignment (Springer V2.0)
+
+This repository accompanies the revised, unpublished manuscript. It preserves the original archived experiments (Option 2: no new fitting or inference). The scientific focus is the distinction between mitigating an observed adaptive-gate failure and demonstrating incremental predictive utility over equal weighting. The paper's main analysis comprises nine tables and six figures; four historical tables are separately contextualized in the supplementary information. See the [manuscript-to-evidence alignment](docs/springer_v2_alignment.md).
 
 ## Research objective and contributions
 
-- **RQ1 — Gate stability:** characterize the seed-dependent failure of the original adaptive gate and the observed mitigation with balanced initialization and KL regularization.
-- **RQ2 — Incremental predictive utility:** compare stabilized adaptive weighting with a fixed-average control using paired seed-level Macro-F1 and class-specific metrics.
-- **RQ3 — Evaluation limitations:** characterize residual classification errors and shared-domain exposure in the archived partition.
+- **C1 / RQ1 — Gate stability:** characterize the observed seed-dependent adaptive-gate failure and its mitigation through balanced initialization and KL regularization. How does gate stabilization affect fusion-weight allocation and performance variability across training seeds?
+- **C2 / RQ2 — Incremental predictive utility:** distinguish stabilization from predictive benefit using paired multi-seed comparisons and class-specific phishing performance. What incremental predictive utility does stabilized adaptive fusion provide over fixed averaging in multiclass malicious URL detection?
+- **C3 / RQ3 — Evaluation limitations:** identify residual errors and quantify shared-domain exposure. How do class-specific errors and shared-domain exposure constrain interpretation of malicious URL detection performance?
 
 These questions organize existing experimental evidence retrospectively; they are not preregistered hypotheses. No new model fitting or inference was performed for the manuscript revision.
 
@@ -103,11 +107,11 @@ For optional GPU retraining, follow the [reproduction instructions](docs/reprodu
 | [data/README.md](data/README.md) | Dataset acquisition and use notes. |
 | [checkpoints/README.md](checkpoints/README.md) | Checkpoint provenance and availability. |
 
-The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003b776d4569f3](https://github.com/agusperdanawindarto/URLFusionNet-Malicious-URL-Detection/tree/0c3999b2f81be0b9ea7c4a2727003b776d4569f3). The documentation alignment does not modify model code, notebooks, experimental outputs or checkpoints.
+The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003b776d4569f3](https://github.com/agusperdanawindarto/URLFusionNet-Malicious-URL-Detection/tree/0c3999b2f81be0b9ea7c4a2727003b776d4569f3). The Springer V2.0 documentation alignment does not modify model code, notebooks, archived experimental outputs or checkpoints. Historical filenames (including `IEEE_` and `URLFusionNet`) remain unchanged to preserve provenance.
 
 ## Citation, availability and reuse
 
-See [CITATION.cff](CITATION.cff) for research software citation metadata. The associated manuscript has the title shown above and remains under preparation; no publication DOI, journal acceptance or publication status is asserted.
+See [CITATION.cff](CITATION.cff) for research software citation metadata. The associated manuscript has the title shown above and remains under preparation for the target journal; no publication DOI, submission, acceptance or publication status is asserted. The public repository identifies the authors; for double-anonymous review, provide an anonymized evidence package through the journal's permitted process.
 
 The repository does not redistribute raw URLs or trained weights. Obtain the dataset from its source and respect its applicable terms. Although the aggregate Kaggle metadata identifies CC0, the terms of all upstream collections have not been fully independently established. See [LICENSE_NOTICE.md](LICENSE_NOTICE.md); no software reuse license has been automatically selected.
 

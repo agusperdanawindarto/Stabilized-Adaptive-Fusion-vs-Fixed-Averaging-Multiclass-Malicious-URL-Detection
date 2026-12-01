@@ -1,5 +1,7 @@
 # Reproducing the experiment
 
+Manuscript: *Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study*. The recommended workflow reads archived results without training; optional retraining is not part of the Springer V2.0 study.
+
 ## A. Inspect existing results (recommended, CPU-only)
 
 1. Install Python 3.11 and install requirements: `python -m pip install -r requirements.txt`.

@@ -1,53 +1,11 @@
-# Panduan Unggah URLFusionNet ke GitHub
+# Panduan pemeliharaan repositori penelitian
 
-**Folder proyek siap unggah:** D:\RISETKOLABORASI\EPHI\URLFusionNet_GITHUB_READY
+**Judul manuskrip Springer V2.0:** Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study
 
-**Nama repository disarankan:** URLFusionNet-Malicious-URL-Detection
+**Nama repository yang direkomendasikan:** Stabilized-Adaptive-Fusion-vs-Fixed-Averaging-Multiclass-Malicious-URL-Detection
 
-**Akun GitHub terhubung:** agusperdanawindarto
+Repositori penelitian sudah tersedia di GitHub. Jangan membuat repository baru; pertahankan riwayat commit dan arsip eksperimen. Gunakan GitHub Desktop atau VS Code untuk fetch/pull branch utama sebelum mengubah dokumentasi. Jika rename telah dilakukan dan diverifikasi, sesuaikan URL origin lokal. Nama berkas historis URLFusionNet/IEEE tetap dipertahankan untuk keterlacakan.
 
-## Langkah tanpa PowerShell — GitHub Desktop
+Untuk memeriksa hasil tanpa training, jalankan `python scripts/verify_manifest.py`, `python scripts/verify_results.py` dan `python scripts/regenerate_figures.py`, atau buka notebook 03. Notebook 01 dan 02 memerlukan dataset asli dan TensorFlow GPU untuk pelatihan opsional, bukan bagian dari revisi Springer V2.0. Jangan unggah dataset mentah, checkpoint, kredensial atau deklarasi penulis. Periksa hak penggunaan sebelum redistribusi.
 
-1. Buka **GitHub Desktop** dan masuk ke akun GitHub Anda.
-2. Pilih **File > Add local repository**.
-3. Arahkan ke folder `D:\RISETKOLABORASI\EPHI\URLFusionNet_GITHUB_READY`.
-4. Jika muncul pesan belum berupa Git repository, pilih **Create a repository here**.
-5. Buat commit pertama dengan pesan `Initial URLFusionNet research release`.
-6. Klik **Publish repository**. Pastikan akun pemilik benar.
-7. Pilih **Public** hanya jika para pemilik kode menyetujui publikasinya.
-8. Buka GitHub dan pastikan README, notebook, grafik, serta CSV tampil.
-
-## Alternatif — melalui VS Code
-
-1. **File > Open Folder** lalu pilih URLFusionNet_GITHUB_READY.
-2. Buka **Source Control** di sidebar.
-3. Pilih **Initialize Repository**.
-4. Pastikan tidak ada file `.weights.h5`, dataset mentah, atau kredensial.
-5. Isi commit message `Initial URLFusionNet research code and evidence`.
-6. Klik **Publish Branch / Publish to GitHub**.
-7. Pilih akun, nama repository, dan visibilitasnya.
-
-## Isi paket
-
-- 5 notebook IPYNB: dua eksperimen utama, satu notebook analisis tanpa training, dua eksperimen historis.
-- 89 CSV, meliputi hasil tiga seed dan evaluasi terperinci.
-- 14 grafik PNG dan berkas PDF vektor.
-- Script verifikasi, regenerasi grafik, dan SHA-256 untuk audit.
-- README, protokol penelitian, dan petunjuk reproduksi.
-- Manifest checkpoint H5; model besar tidak dimasukkan ke paket.
-
-## Pemeriksaan di VS Code
-
-Buka `notebooks/03_results_and_figures_NO_TRAINING.ipynb`.
-Notebook ini hanya membaca hasil CSV dan tidak membutuhkan GPU.
-
-Notebook 01 dan 02 memerlukan dataset asli serta lingkungan TensorFlow.
-Jangan mengunggah data mentah Kaggle atau checkpoint tanpa memeriksa lisensi.
-
-## Catatan ilmiah
-
-Stabilized adaptive model menghasilkan test Macro-F1 `0.977070 ± 0.001405`,
-sedangkan FixedAvg `0.975420 ± 0.000698`.
-Perbedaan tidak diklaim signifikan secara statistik. Hasil robustness/efficiency
-historis bukan pengukuran pada checkpoint KL-stabilized final. Test set pernah
-ditinjau pada iterasi arsitektur sebelumnya.
+**Catatan ilmiah:** Macro-F1 stabilized 0.977070 ± 0.001405; fixed average 0.975420 ± 0.000698; original adaptive 0.961430 ± 0.024708. Tidak ada klaim superioritas statistik, generalisasi independen, atau publikasi yang sudah diterima.

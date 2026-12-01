@@ -1,21 +1,7 @@
-# Upload through GitHub Desktop or VS Code
+# Maintaining the existing research repository
 
-**Your authenticated GitHub login:** agusperdanawindarto.
+Current manuscript: *Stabilized Adaptive Fusion versus Fixed Averaging for Multiclass Malicious URL Detection: A Multi-Seed Study*.
 
-Recommended repository name: URLFusionNet-Malicious-URL-Detection.
-Do not upload the original dataset or the large checkpoints from the
-parent research workspace.
+Recommended renamed repository slug: `Stabilized-Adaptive-Fusion-vs-Fixed-Averaging-Multiclass-Malicious-URL-Detection`. The current repository remains the source until the actual rename is verified. Do not create a replacement repository; preserve the existing commit history.
 
-1. On https://github.com/new create an **empty** repository under the desired
-   owner. Prefer to leave GitHub's default README/license/.gitignore unchecked
-   because this prepared folder already includes those files (except a license).
-2. Open GitHub Desktop > File > Add local repository > Choose the
-   URLFusionNet_GITHUB_READY folder, or use the VS Code Source Control pane
-   to initialize that folder as a repository.
-3. Check changes before the first commit; there must be no raw CSV dataset,
-   no .weights.h5, no token files, and no private Kaggle credentials.
-4. Commit and publish/push to the new GitHub repository.
-5. Check README rendering, all notebook paths, figure links and the citation tab.
-6. Select a code license with agreement from rights holders before inviting reuse.
-
-This package has NOT been pushed to GitHub automatically.
+Use GitHub Desktop or VS Code to fetch/pull the current default branch before making changes. If the repository is renamed, update the local origin to the new verified URL. Preserve historical filenames and existing experiment files. Do not upload the raw URL dataset, trained weights, credentials, or private manuscript/author declarations. Check README, notebooks, figure links, citation metadata and the manifest before pushing. Select a code license only with rights-holder agreement.
