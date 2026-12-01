@@ -107,7 +107,7 @@ For optional GPU retraining, follow the [reproduction instructions](docs/reprodu
 | [data/README.md](data/README.md) | Dataset acquisition and use notes. |
 | [checkpoints/README.md](checkpoints/README.md) | Checkpoint provenance and availability. |
 
-The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003b776d4569f3](https://github.com/agusperdanawindarto/URLFusionNet-Malicious-URL-Detection/tree/0c3999b2f81be0b9ea7c4a2727003b776d4569f3). The Springer V2.0 documentation alignment does not modify model code, notebooks, archived experimental outputs or checkpoints. Historical filenames (including `IEEE_` and `URLFusionNet`) remain unchanged to preserve provenance.
+The source version examined for the manuscript is [0c3999b2f81be0b9ea7c4a2727003b776d4569f3](https://github.com/agusperdanawindarto/Stabilized-Adaptive-Fusion-vs-Fixed-Averaging-Multiclass-Malicious-URL-Detection/tree/0c3999b2f81be0b9ea7c4a2727003b776d4569f3). The Springer V2.0 documentation alignment does not modify model code, notebooks, archived experimental outputs or checkpoints. Historical filenames (including `IEEE_` and `URLFusionNet`) remain unchanged to preserve provenance.
 
 ## Citation, availability and reuse
 
